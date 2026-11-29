@@ -1,0 +1,14 @@
+{
+  "name": "ticketrush",
+  "version": "1.0.0",
+  "description": "TicketRush API Gateway and Auth Service local development",
+  "main": "index.js",
+  "scripts": {
+    "test": "node scripts/smoke-test.js",
+    "smoke": "node scripts/smoke-test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

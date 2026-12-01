@@ -17,6 +17,7 @@ export default function Footer() {
           <Link to="/events">All events <ArrowUpRight size={13} /></Link>
           <Link to="/events?category=Concerts">Concerts <ArrowUpRight size={13} /></Link>
           <Link to="/events?category=Movies">Movies <ArrowUpRight size={13} /></Link>
+          <a href="/image-credits.html">Image credits <ArrowUpRight size={13} /></a>
         </div>
         <div className="footer-links">
           <span className="footer-heading">Your account</span>

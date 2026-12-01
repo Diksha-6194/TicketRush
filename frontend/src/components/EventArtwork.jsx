@@ -1,4 +1,5 @@
 import { Clapperboard, Music2, Theater, Ticket, Trophy } from 'lucide-react'
+import { useState } from 'react'
 
 const categoryIcons = {
   concert: Music2,
@@ -14,8 +15,18 @@ function categoryKey(category) {
 }
 
 export default function EventArtwork({ event, className = '' }) {
-  if (event.poster_url) {
-    return <img className={`event-art-image ${className}`} src={event.poster_url} alt={event.title} loading="lazy" />
+  const [failedPosterUrl, setFailedPosterUrl] = useState('')
+
+  if (event.poster_url && event.poster_url !== failedPosterUrl) {
+    return (
+      <img
+        className={`event-art-image ${className}`}
+        src={event.poster_url}
+        alt={event.title}
+        loading="lazy"
+        onError={() => setFailedPosterUrl(event.poster_url)}
+      />
+    )
   }
 
   const key = categoryKey(event.category)

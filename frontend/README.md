@@ -151,7 +151,11 @@ strategy. This frontend does not invent cookies or refresh-token support.
 
 Event cards, details, availability, and search/filter results come from Catalog
 through the Gateway. Seed the Catalog with `docker compose exec catalog-service
-npm run seed` to populate its ten example events.
+npm run seed` to populate its ten example events and demo poster URLs. Images
+have a category-art fallback if an external or Azure poster cannot load. The
+footer's Image credits page lists the illustrative image sources and licenses.
+To upload the seed images to an existing Azure Blob Storage account, follow the
+Event poster images instructions in the repository README.
 
 1. Browse `/events`, open a real event, choose a ticket quantity, and reserve.
 2. The Booking Service decrements inventory and creates a `PENDING` booking.

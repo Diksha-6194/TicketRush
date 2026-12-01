@@ -242,13 +242,37 @@ Seed ten deterministic sample events explicitly after startup:
 docker compose exec catalog-service npm run seed
 ```
 
-The seed inserts records with fixed UUIDs using `ON CONFLICT DO NOTHING`.
-Repeating it neither duplicates nor overwrites event records, and Compose
-does not run it automatically.
+The seed inserts records with fixed UUIDs and demo poster URLs. Repeating it
+does not duplicate records or overwrite existing event data; it fills a missing
+poster URL on a sample event. Compose does not run it automatically.
 
 Open the frontend at [http://localhost:8080](http://localhost:8080). In Docker,
 the browser calls the same origin and Nginx forwards `/api/*` to the Gateway
 container. Browser-side JavaScript never uses Docker service names.
+
+### Event poster images
+
+The sample event posters use illustrative images from Wikimedia Commons. The
+site's **Image credits** footer link lists each source and its license. If an
+image URL fails, the event artwork falls back to its category illustration.
+
+To copy the sample images into an existing Azure Storage account, set
+`AZURE_STORAGE_CONNECTION_STRING` in the root `.env` locally (never commit or
+share the value). Optionally set `AZURE_STORAGE_CONTAINER` and
+`AZURE_STORAGE_PUBLIC_BASE_URL`; the latter must be an HTTPS URL for the public
+container or its CDN and must not contain a query string. Then run:
+
+```sh
+npm --prefix catalog-service run upload:posters
+```
+
+The upload command downloads the curated source images, uploads them to the
+named container, and updates the ten sample event records to use their Azure
+URLs. It creates the container with blob-level public read access if it does
+not exist; an existing container must already have blob-level public read
+access. The script will not change an existing container's access policy.
+Azure account-level anonymous blob
+access must be enabled. Uploading and serving blobs may incur Azure charges.
 
 The `auth_db_data` named volume preserves PostgreSQL data across container
 restarts and rebuilds. The network/port changes may recreate containers, but
